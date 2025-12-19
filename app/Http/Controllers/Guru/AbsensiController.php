@@ -13,7 +13,10 @@ class AbsensiController extends Controller
     //
      public function index()
     {
-        $guruId = Auth::user()->guru_id; // pastikan relasi user → guru
+         $guruId = DB::table('guru')
+        ->where('id_user', Auth::id())
+        ->value('id'); // ambil 1 kolom saja
+
 
         $absensi = DB::table('absensi')
             ->where('id_ust_ustz', $guruId)
@@ -24,16 +27,20 @@ class AbsensiController extends Controller
     }
      public function create()
     {
-        $guruId = Auth::user()->guru_id;
+         $guruId = DB::table('guru')
+        ->where('id_user', Auth::id())
+        ->value('id'); // ambil 1 kolom saja
+
 
         // Cek absen hari ini
-        $hariIni = Carbon::today();
+       $hariIni = Carbon::now('Asia/Jakarta')->toDateString();
         $absenHariIni = DB::table('absensi')
             ->where('id_ust_ustz', $guruId)
             ->whereDate('tanggal', $hariIni)
             ->orderBy('tanggal', 'asc')
             ->get();
             
+        // dd($absenHariIni);
 
         return view('guru.absensi.create', compact('absenHariIni'));
     }
@@ -51,14 +58,18 @@ public function store(Request $request)
         'dokumen' => 'nullable|file|mimes:pdf,jpg,jpeg,png|max:2048'
     ]);
 
-    $guruId = Auth::user()->guru_id;
-    $hariIni = Carbon::today()->toDateString();
+    $guruId = DB::table('guru')
+        ->where('id_user', Auth::id())
+        ->value('id'); // ambil 1 kolom saja
+
+    $hariIni = Carbon::now('Asia/Jakarta')->toDateString();
 
     $absenHariIni = DB::table('absensi')
         ->where('id_ust_ustz', $guruId)
         ->whereDate('tanggal', $hariIni)
         ->orderBy('tanggal', 'asc')
         ->get();
+
 
     $status = $request->status;
 
@@ -87,11 +98,13 @@ public function store(Request $request)
         'id_ust_ustz' => $guruId,
         'tanggal' => now(),
         'status' => $status,
-        'lokasi' => $request->lokasi ?? 'kantor',
+        'lokasi' => $request->lokasi ?? 'tidak diketahui',
         'keterangan' => $request->keterangan ?? '-',
         'created_at' => now(),
         'updated_at' => now()
     ];
+
+    // dd($data);
 
     // Upload dokumen jika status izin
     if ($status == 'izin' && $request->hasFile('dokumen')) {

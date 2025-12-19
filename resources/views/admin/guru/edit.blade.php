@@ -97,7 +97,7 @@
                         @error('jenis_kelamin') <small class="text-danger">{{ $message }}</small> @enderror
                     </div>
                      <div class="mb-3">
-                        <label class="form-label">Nominal Gaji</label>
+                        <label class="form-label">Nominal Gaji Per Masuk</label>
                         <input type="number" name="nominal_gaji" class="form-control" value="{{ old('nominal_gaji',$guru->nominal_gaji) }}">
                         @error('nominal_gaji') <small class="text-danger">{{ $message }}</small> @enderror
                     </div>

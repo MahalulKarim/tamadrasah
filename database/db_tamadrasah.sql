@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 14, 2025 at 08:36 PM
+-- Generation Time: Dec 19, 2025 at 05:41 PM
 -- Server version: 8.0.30
 -- PHP Version: 8.3.8
 
@@ -44,8 +44,7 @@ CREATE TABLE `absensi` (
 --
 
 INSERT INTO `absensi` (`id`, `id_ust_ustz`, `tanggal`, `status`, `lokasi`, `keterangan`, `dok`, `created_at`, `updated_at`) VALUES
-(2, 3, '2025-12-15 00:30:13', 'izin', 'rtweeerwer', 'sakit', 'santri-1.png', '2025-12-14 17:30:13', '2025-12-14 17:30:13'),
-(5, NULL, '2025-12-15 03:22:43', 'masuk', 'kantor', '-', NULL, '2025-12-14 20:22:43', '2025-12-14 20:22:43');
+(22, 4, '2025-12-18 23:26:19', 'masuk', 'kantor', '-', NULL, '2025-12-18 16:26:19', '2025-12-18 16:26:19');
 
 -- --------------------------------------------------------
 
@@ -68,7 +67,7 @@ CREATE TABLE `bayar` (
 --
 
 INSERT INTO `bayar` (`id`, `id_santri`, `nama_bayar`, `nominal`, `deadline`, `created_at`, `updated_at`) VALUES
-(1, 1, 'SYAHRIYAHs', 450001, '2025-12-17', '2025-12-14 13:22:49', '2025-12-14 07:07:20'),
+(1, 1, 'SYAHRIYAH', 450001, '2025-12-17', '2025-12-14 13:22:49', '2025-12-14 07:07:20'),
 (2, 1, 'Peci', 10000, '2025-12-16', '2025-12-14 06:54:46', '2025-12-14 06:54:46'),
 (3, 1, 'Kalender', 22000, '2025-12-16', '2025-12-14 06:55:24', '2025-12-14 06:55:24'),
 (4, 1, 'Seragam', 120000, '2025-12-16', '2025-12-14 06:55:38', '2025-12-14 06:55:38');
@@ -138,13 +137,6 @@ CREATE TABLE `gaji` (
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
---
--- Dumping data for table `gaji`
---
-
-INSERT INTO `gaji` (`id`, `id_ust_ustz`, `tanggal`, `nominal`, `melalui`, `bukti_bayar`, `created_at`, `updated_at`) VALUES
-(3, 3, '2025-12-14', 150000, 'Transfer', '1765730299_santri.png', '2025-12-14 09:38:19', '2025-12-14 09:45:49');
-
 -- --------------------------------------------------------
 
 --
@@ -169,10 +161,8 @@ CREATE TABLE `guru` (
 --
 
 INSERT INTO `guru` (`id`, `id_user`, `jabatan`, `no_rek`, `nominal_gaji`, `nama`, `alamat`, `jenis_kelamin`, `created_at`, `updated_at`) VALUES
-(3, 6, 'Ustadzah', '3123213', 150000, 'auauau', 'Mangli', 'P', '2025-12-14 02:25:45', '2025-12-14 02:36:09'),
-(4, 7, 'Ustad', '3456346', 234234, 'KARYADI', 'asfasf', 'L', '2025-12-14 02:28:52', '2025-12-14 12:01:49'),
-(5, 10, 'gdfgfd', '345345', 32424, 'sfdfsd', 'fsdfsdf', 'P', '2025-12-14 12:06:57', '2025-12-14 12:06:57'),
-(6, 11, 'asfsa', '24234', 234234, 'fafasf', 'fsdfds', 'P', '2025-12-14 12:08:54', '2025-12-14 12:08:54');
+(7, 15, 'Ustad', '12341234', 80000, 'NGABAS', '-', 'L', '2025-12-19 10:07:38', '2025-12-19 10:07:38'),
+(8, 16, 'Ustazah', '43214321', 75000, 'RUKAYAH', '-', 'P', '2025-12-19 10:09:45', '2025-12-19 10:09:45');
 
 -- --------------------------------------------------------
 
@@ -282,7 +272,7 @@ CREATE TABLE `pembayaran` (
   `melalui` varchar(20) DEFAULT NULL,
   `bukti_bayar` text,
   `tgl_bayar` date DEFAULT NULL,
-  `status` enum('belum validasi','validasi') DEFAULT NULL,
+  `status` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
@@ -292,7 +282,12 @@ CREATE TABLE `pembayaran` (
 --
 
 INSERT INTO `pembayaran` (`id`, `id_santri`, `id_bayar`, `kode_bayar`, `nominal`, `melalui`, `bukti_bayar`, `tgl_bayar`, `status`, `created_at`, `updated_at`) VALUES
-(1, 1, 4, NULL, 120000, 'Payment Getaway', 'dasdsad', '2025-12-15', 'validasi', '2025-01-09 18:00:25', '2025-01-09 18:00:25');
+(6, 5, 1, 'TAGIHAN-5-1766164294', 450001, 'Midtrans', NULL, '2025-12-19', 'validasi', '2025-12-19 10:12:17', '2025-12-19 10:12:17'),
+(7, 5, 2, 'TAGIHAN-5-1766164294', 10000, 'Midtrans', NULL, '2025-12-19', 'validasi', '2025-12-19 10:12:17', '2025-12-19 10:12:17'),
+(8, 5, 3, 'TAGIHAN-5-1766164294', 22000, 'Midtrans', NULL, '2025-12-19', 'validasi', '2025-12-19 10:12:17', '2025-12-19 10:12:17'),
+(9, 5, 4, 'TAGIHAN-5-1766164294', 120000, 'Midtrans', NULL, '2025-12-19', 'validasi', '2025-12-19 10:12:17', '2025-12-19 10:12:17'),
+(18, 4, 1, 'TAGIHAN-4-2025-12-19 17:40:02', 450001, 'cash', NULL, '2025-12-19', NULL, '2025-12-19 10:40:02', NULL),
+(19, 4, 2, 'TAGIHAN-4-2025-12-19 17:40:02', 10000, 'cash', NULL, '2025-12-19', NULL, '2025-12-19 10:40:02', NULL);
 
 -- --------------------------------------------------------
 
@@ -337,8 +332,7 @@ CREATE TABLE `pengumuman` (
 --
 
 INSERT INTO `pengumuman` (`id`, `judul`, `isi`, `created_at`, `updated_at`) VALUES
-(2, 'ds', 'dasdasd', '2025-11-19 03:24:26', '2025-11-19 03:24:26'),
-(3, 'dsfsdf', 'sfdf', '2025-12-14 05:43:54', '2025-12-14 05:43:54');
+(3, 'Libur Hari Santri Nasional', 'Dalam rangka memperingati Hari Santri Nasional, dengan ini disampaikan bahwa kegiatan belajar mengajar diliburkan pada:\r\n\r\nHari/Tanggal : Selasa, 22 Oktober 2025\r\n\r\nKegiatan akan kembali berjalan normal pada hari berikutnya.\r\n\r\nDemikian pengumuman ini disampaikan. Atas perhatian seluruh pihak, kami ucapkan terima kasih.', '2025-12-14 05:43:54', '2025-12-19 10:02:10');
 
 -- --------------------------------------------------------
 
@@ -362,8 +356,8 @@ CREATE TABLE `santri` (
 --
 
 INSERT INTO `santri` (`id`, `id_user`, `nama`, `nis`, `alamat`, `jenis_kelamin`, `created_at`, `updated_at`) VALUES
-(1, 8, 'JAMALUDIN1', '234231', 'csdfsdfdsf1', 'P', '2025-12-14 05:50:52', '2025-12-14 05:56:29'),
-(3, 12, 'santri 1', '1', 'Jlamprang', 'L', '2025-12-14 12:10:32', '2025-12-14 12:10:32');
+(4, 13, 'M David Al Faiz', '790', 'Jlamprang 2/3', 'L', '2025-12-19 10:05:36', '2025-12-19 10:05:36'),
+(5, 14, 'Azzahra Aisyla R', '855', 'Krasak5/2', 'P', '2025-12-19 10:06:26', '2025-12-19 10:06:26');
 
 -- --------------------------------------------------------
 
@@ -385,8 +379,9 @@ CREATE TABLE `sessions` (
 --
 
 INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, `last_activity`) VALUES
-('nA30WKLT4Irf13Ox76DxeoxBZ0pHqrwy4PZ5y0Fc', 7, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36', 'YTo0OntzOjY6Il90b2tlbiI7czo0MDoiR29xYUltM0hRYTdSVXJ2VjlqdHZybGNUVHgzamdpUHduUm9OOXJkbCI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6MzE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9ndXJ1L2dhamkiO31zOjY6Il9mbGFzaCI7YToyOntzOjM6Im9sZCI7YTowOnt9czozOiJuZXciO2E6MDp7fX1zOjUwOiJsb2dpbl93ZWJfNTliYTM2YWRkYzJiMmY5NDAxNTgwZjAxNGM3ZjU4ZWE0ZTMwOTg5ZCI7aTo3O30=', 1765744561),
-('Yh7rA9eSAPqJRxAnkeMZFyz9hYEvY2rebc6TYMUT', 7, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36', 'YTo0OntzOjY6Il90b2tlbiI7czo0MDoia242Y1o3NDFVYVhVU1NDZG5EdGlaamFZbDhJMTN6UFJQQThPTjl0NCI7czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6NDE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9ndXJ1L2Fic2Vuc2kvY3JlYXRlIjt9czo1MDoibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiO2k6Nzt9', 1765742475);
+('8iQlmXr0ASgpWfJo8d9Jv6eBvTIwNKyE7Ye1ahPW', 14, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoiYmNhTVhzN24wN3lIVmZaNXRzNkV5UWV5ZmhMaVQ5YUZoeUtzbkVFaCI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6Mzk6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9zYW50cmkvcGVtYmF5YXJhbiI7fXM6NjoiX2ZsYXNoIjthOjI6e3M6Mzoib2xkIjthOjA6e31zOjM6Im5ldyI7YTowOnt9fXM6NTA6ImxvZ2luX3dlYl81OWJhMzZhZGRjMmIyZjk0MDE1ODBmMDE0YzdmNThlYTRlMzA5ODlkIjtpOjE0O3M6MzoidXJsIjthOjE6e3M6ODoiaW50ZW5kZWQiO3M6Mzk6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9zYW50cmkvcGVtYmF5YXJhbiI7fX0=', 1766164348),
+('oIpyegTPISEtNzh5c0BF2e1A8DoIoHznKcLjBRP3', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiVm5uZzZCWVI4UkRuemRueGlLb2xmWTVNT05TUWNWMTdLZzVVRVRBMiI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6Mjc6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9sb2dpbiI7fXM6NjoiX2ZsYXNoIjthOjI6e3M6Mzoib2xkIjthOjA6e31zOjM6Im5ldyI7YTowOnt9fX0=', 1766160958),
+('pGycMzX7O9N6L6jJN0vRwu9KHjLf5WV9PIAWwGhb', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoibnRHcXFaNzlJM1plWERSUGJvU1k4WVQ3aGVxYlJDU04xeHpnVmpWUiI7czozOiJ1cmwiO2E6MTp7czo4OiJpbnRlbmRlZCI7czozOToiaHR0cDovLzEyNy4wLjAuMTo4MDAwL3NhbnRyaS9wZW1iYXlhcmFuIjt9czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6NDY6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9hZG1pbi9wZW1iYXlhcmFucy9jcmVhdGUiO31zOjY6Il9mbGFzaCI7YToyOntzOjM6Im9sZCI7YTowOnt9czozOiJuZXciO2E6MDp7fX1zOjUwOiJsb2dpbl93ZWJfNTliYTM2YWRkYzJiMmY5NDAxNTgwZjAxNGM3ZjU4ZWE0ZTMwOTg5ZCI7aToxO30=', 1766166059);
 
 -- --------------------------------------------------------
 
@@ -412,14 +407,10 @@ CREATE TABLE `users` (
 
 INSERT INTO `users` (`id`, `name`, `email`, `email_verified_at`, `password`, `remember_token`, `created_at`, `updated_at`, `level`) VALUES
 (1, 'Admin Utama', 'admin@example.com', NULL, '$2y$12$SLrLWchCgJCJuiQp2qGFhO0NKWWcefuqfVB.DBf6EL6qXcuq12eIK', NULL, '2025-11-19 03:06:51', '2025-11-19 03:06:51', 1),
-(2, 'Guru Satu', 'guru@example.com', NULL, '$2y$12$eDsT50Lj2RZhXYwUk1dNcurKPuAO3UPH1NZ56C5NYVCR6N9Y6Yczi', NULL, '2025-11-19 03:06:51', '2025-11-19 03:06:51', 2),
-(3, 'Siswa Pertama', 'siswa@example.com', NULL, '$2y$12$J2LjKeoftcwEJbrxrbWe4eFbPxKsTWR5dbRXG4kax1KKC8LlWZ/eS', NULL, '2025-11-19 03:06:52', '2025-11-19 03:06:52', 3),
-(6, 'auauau', 'auaua@gmail.com', NULL, '$2y$12$zYtOzGejcoScgT3AOei3Au5xOarDlTf70Cayuf/WwXJP20cfRj3GC', NULL, '2025-12-14 02:25:44', '2025-12-14 02:36:08', 2),
-(7, 'KARYADI', 'karya@gmail.com', NULL, '$2y$12$plKc93v5bGtQP0Zvetym6uiiuBTvXPmAonBFjYYC0aVXQtUDFMGrO', NULL, '2025-12-14 02:28:52', '2025-12-14 12:01:49', 2),
-(8, 'JAMALUDIN1', 'dasd@fdsaf1', NULL, '$2y$12$9DDlsNBbH11Z9HsDmIcs8ueBuNNtvqd4L0OY6G/KAyydn9atMQDKK', NULL, '2025-12-14 05:50:52', '2025-12-14 05:56:29', 3),
-(10, 'sfdfsd', 'gdfg@fsdf', NULL, '$2y$12$9yRxcg9opeppZaQEV8XbOujPLfc2kQSN/BHQTdDcHZ7zm740NuDWG', NULL, '2025-12-14 12:06:57', '2025-12-14 12:06:57', 2),
-(11, 'fafasf', 'fsdf@fsdf', NULL, '$2y$12$Ekz2LtEftrO94W8WfgZG1./e8lNbNpHz7rImQXaStoPkXZEkTz2vS', NULL, '2025-12-14 12:08:54', '2025-12-14 12:08:54', 2),
-(12, 'santri 1', 'santri@example.com', NULL, '$2y$12$BWpO031DwH6Ms2hhS726kO4ZaWROaACJyu67gG/IP.MyDZ4.Gp50O', NULL, '2025-12-14 12:10:32', '2025-12-14 12:10:32', 3);
+(13, 'M David Al Faiz', 'faiz@gmail.com', NULL, '$2y$12$95/d.YzxHM84XkPTbKzKC.iSkDCYfX5El/AHcrOht55TS4MONy0n6', NULL, '2025-12-19 10:05:36', '2025-12-19 10:05:36', 3),
+(14, 'Azzahra Aisyla R', 'aisyla@gmail.com', NULL, '$2y$12$w0wCL/ryXYJFx42Xp4e7zecuSHPm5BS8uVo6A2x/1QXdrG6wh2R.a', NULL, '2025-12-19 10:06:26', '2025-12-19 10:06:26', 3),
+(15, 'NGABAS', 'ngabas@gmail.com', NULL, '$2y$12$luYnidHJBfJ/P4UqbBMviu4Cnn3XcHUDjMgj6Jr0eiOLquUXHgbxe', NULL, '2025-12-19 10:07:38', '2025-12-19 10:07:38', 2),
+(16, 'RUKAYAH', 'rukayah@gmail.com', NULL, '$2y$12$v3ojPQ1qrVNuCfIfwWWQcuohiPHX5Qc7SF4h3BZ2JwG5c9Ju8xXma', NULL, '2025-12-19 10:09:45', '2025-12-19 10:09:45', 2);
 
 --
 -- Indexes for dumped tables
@@ -546,7 +537,7 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `absensi`
 --
 ALTER TABLE `absensi`
-  MODIFY `id` bigint NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` bigint NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
 
 --
 -- AUTO_INCREMENT for table `bayar`
@@ -564,13 +555,13 @@ ALTER TABLE `failed_jobs`
 -- AUTO_INCREMENT for table `gaji`
 --
 ALTER TABLE `gaji`
-  MODIFY `id` bigint NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` bigint NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `guru`
 --
 ALTER TABLE `guru`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT for table `jobs`
@@ -594,7 +585,7 @@ ALTER TABLE `migrations`
 -- AUTO_INCREMENT for table `pembayaran`
 --
 ALTER TABLE `pembayaran`
-  MODIFY `id` bigint NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` bigint NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
 
 --
 -- AUTO_INCREMENT for table `pengeluaran`
@@ -612,13 +603,13 @@ ALTER TABLE `pengumuman`
 -- AUTO_INCREMENT for table `santri`
 --
 ALTER TABLE `santri`
-  MODIFY `id` bigint NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` bigint NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

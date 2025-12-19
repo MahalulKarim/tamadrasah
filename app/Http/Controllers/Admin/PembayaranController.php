@@ -52,14 +52,56 @@ class PembayaranController extends Controller
     public function create()
     {
         //
+        $santri = DB::table('santri')->get();
+       return view('admin.pembayaran.create', compact('santri'));
+
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
+    public function getTagihan(Request $request)
     {
-        //
+        $request->validate([
+            'id_santri' => 'required'
+        ]);
+
+        $tagihan = DB::table('bayar as b')
+            ->leftJoin('pembayaran as p', function ($join) use ($request) {
+                $join->on('b.id', '=', 'p.id_bayar')
+                    ->where('p.id_santri', $request->id_santri);
+            })
+            ->select(
+                'b.id',
+                'b.nama_bayar',
+                'b.nominal',
+                DB::raw('SUM(p.nominal) as total_bayar')
+            )
+            ->groupBy('b.id', 'b.nama_bayar', 'b.nominal')
+            ->havingRaw('SUM(p.nominal) IS NULL')
+            ->get();
+
+        return view('admin.pembayaran.partials.tagihan', compact('tagihan'));
+    }
+    
+   public function store(Request $request)
+    {
+        $request->validate([
+            'id_santri' => 'required',
+            'id_bayar'  => 'required|array|min:1'
+        ]);
+
+        foreach ($request->id_bayar as $idBayar) {
+            DB::table('pembayaran')->insert([
+                'id_santri' => $request->id_santri,
+                'kode_bayar' => 'TAGIHAN-'.$request->id_santri.'-'.now(), 
+                'id_bayar'  => $idBayar,
+                'nominal'   => DB::table('bayar')->where('id', $idBayar)->value('nominal'),
+                'melalui'   => 'cash',
+                'tgl_bayar' => now(),
+                'created_at'=> now(),
+            ]);
+        }
+
+        return redirect()->route('admin.pembayarans.create')
+            ->with('success', 'Pembayaran berhasil disimpan');
     }
 
     /**

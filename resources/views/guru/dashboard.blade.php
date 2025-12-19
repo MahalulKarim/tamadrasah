@@ -49,11 +49,30 @@
         <div class="col-lg-12 d-flex justify-content-center">
          <h5 id="clock" class="fw-bold"></h5>
         </div>
-         @else
-
+         @elseif($absenHariIni->status=='masuk')
+            <h6 class="text-success text-center">HARI INI SUDAH PRESENSI MASUK</h6>
             <div class="col-lg-12 d-flex justify-content-center">
              <a class="btn btn-success text-center" href="{{ route('guru.absensi.index') }}">Absensi</a>
             </div>
+            <div class="col-lg-12 d-flex justify-content-center">
+          <h5 id="clock" class="fw-bold"></h5>
+          </div>
+         @elseif($absenHariIni->status=='pulang')
+            <h6 class="text-info text-center">HARI INI SUDAH PRESENSI PULANG</h6>
+            <div class="col-lg-12 d-flex justify-content-center">
+             <a class="btn btn-success text-center" href="{{ route('guru.absensi.index') }}">Absensi</a>
+            </div>
+            <div class="col-lg-12 d-flex justify-content-center">
+         <h5 id="clock" class="fw-bold"></h5>
+        </div>
+         @elseif($absenHariIni->status=='izin')
+            <h6 class="text-warning text-center">HARI INI IZIN</h6>
+            <div class="col-lg-12 d-flex justify-content-center">
+             <a class="btn btn-success text-center" href="{{ route('guru.absensi.index') }}">Absensi</a>
+            </div>
+            <div class="col-lg-12 d-flex justify-content-center">
+         <h5 id="clock" class="fw-bold"></h5>
+        </div>
         @endif
       </div>
 
