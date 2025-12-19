@@ -13,7 +13,9 @@ class GuruDashboardController extends Controller
     //
     public function index()
     {
-       $guruId = Auth::user()->guru_id; // pastikan relasi user → guru
+        $guruId = DB::table('guru')
+        ->where('id_user', Auth::id())
+        ->value('id'); // ambil 1 kolom saja
 
         // Pengumuman
         $pengumuman = DB::table('pengumuman')

@@ -12,7 +12,9 @@ class GajiController extends Controller
 {
     public function index(Request $request)
 {
-    $guruId = Auth::user()->guru_id;
+        $guruId = DB::table('guru')
+        ->where('id_user', Auth::id())
+        ->value('id'); // ambil 1 kolom saja
     
     $bulan = $request->bulan ?? null;
     $tahun = $request->tahun ?? null;

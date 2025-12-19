@@ -73,13 +73,13 @@
         </div> --}}
 
         <div class="d-flex gap-2">
-            <a href="{{ route('admin.pembayaran.index') }}"
+            <a href="{{ route('admin.pembayarans.index') }}"
                class="btn btn-secondary">
                 Kembali
             </a>
 
             @if ($pembayaran->status == 'belum validasi')
-                <form action="{{ route('admin.pembayaran.validasi', $pembayaran->id) }}"
+                <form action="{{ route('admin.pembayarans.validasi', $pembayaran->id) }}"
                       method="POST">
                     @csrf
                     @method('PUT')

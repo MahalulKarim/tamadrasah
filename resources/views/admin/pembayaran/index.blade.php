@@ -5,7 +5,13 @@
 @endphp    
 
   <div class="row">
-    
+    <div class="col-12 mb-4 d-flex justify-content-between align-items-center">
+        
+  
+        <a href="{{ route('admin.pembayarans.create') }}" class="btn btn-primary">
+            + Tambah Pembayaran
+        </a>
+    </div>
     <div class="card">
         <div class="card-header">
           {{-- Pesan sukses --}}
@@ -14,7 +20,7 @@
               {{ session('success') }}
           </div>
       @endif
-      <form method="GET" action="{{ route('admin.pembayaran.index') }}" class="row g-2 mb-3">
+      <form method="GET" action="{{ route('admin.pembayarans.index') }}" class="row g-2 mb-3">
         <div class="col-md-3">
             <input type="date" name="tanggal_awal" class="form-control"
                 value="{{ request('tanggal_awal') }}">
@@ -27,7 +33,7 @@
 
         <div class="col-md-3">
             <button class="btn btn-primary">Filter</button>
-            <a href="{{ route('admin.pembayaran.index') }}" class="btn btn-secondary">
+            <a href="{{ route('admin.pembayarans.index') }}" class="btn btn-secondary">
                 Reset
             </a>
         </div>
@@ -58,7 +64,7 @@
                         <td>{{ \Carbon\Carbon::parse($p->tgl_bayar)->format('d-m-Y') }}</td>
                         <td>{{ $p->melalui }}</td>
                         <td>
-                            <a href="{{ route('admin.pembayaran.show', $p->id) }}">Lihat</a>
+                            <a href="{{ route('admin.pembayarans.show', $p->id) }}">Lihat</a>
                         </td>
                        
                     </tr>

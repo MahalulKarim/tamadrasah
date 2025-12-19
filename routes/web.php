@@ -22,6 +22,8 @@ use App\Http\Controllers\Guru\GajiController as GuruGaji;
 
 use App\Http\Controllers\Santri\SantriDashboardController;
 
+use App\Http\Controllers\Santri\PengumumanController as SantriPengumuman;
+use App\Http\Controllers\Santri\PembayaranController as SantriPembayaran;
 
 Route::get('/', function () {
 
@@ -82,7 +84,10 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
     Route::delete('/santri/{id}/tagihan/{tagihan}', [AdminTagihan::class, 'tagihanDestroy'])
         ->name('santri.tagihan.destroy');
 
-    Route::resource('pembayaran', AdminPembayaran::class);
+    Route::resource('pembayarans', AdminPembayaran::class);
+    
+    Route::post('/pembayaran/get-tagihan', [AdminPembayaran::class, 'getTagihan'])
+        ->name('santri.pembayaran.getTagihan');
 
     Route::resource('pengeluaran', AdminPengeluaran::class);
     Route::resource('gaji', AdminGaji::class);
@@ -95,10 +100,10 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
 
     Route::resource('laporan', AdminLaporan::class);
 
-    Route::get('admin/laporan/pdf', [AdminLaporan::class, 'pdf'])
+    Route::get('laporan/pdf', [AdminLaporan::class, 'pdf'])
     ->name('laporan.pdf');
 
-    Route::get('admin/laporan/excel', [AdminLaporan::class, 'excel'])
+    Route::get('laporan/excel', [AdminLaporan::class, 'excel'])
     ->name('laporan.excel');
 
 
@@ -115,9 +120,17 @@ Route::middleware(['auth'])->prefix('guru')->name('guru.')->group(function () {
      Route::resource('gaji', GuruGaji::class);
 
 });
-Route::middleware(['auth'])->prefix('siswa')->name('siswa.')->group(function () {
+Route::middleware(['auth'])->prefix('santri')->name('santri.')->group(function () {
     Route::get('/dashboard', [SantriDashboardController::class, 'index'])->name('dashboard');
 
+     Route::resource('pengumuman', SantriPengumuman::class);
+     Route::resource('pembayaran', SantriPembayaran::class);
+
+     Route::post('/pembayaran/midtrans', [SantriPembayaran::class, 'pay'])
+    ->name('pembayaran.midtrans');
+
+Route::post('/pembayaran/callback', [SantriPembayaran::class, 'callback']);
+Route::post('/pembayaran/selesai', [SantriPembayaran::class, 'finish'])->name('pembayaran.selesai');
    
 
 });

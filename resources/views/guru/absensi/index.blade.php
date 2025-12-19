@@ -27,6 +27,7 @@
                             <th>Tanggal</th>
                             <th>Jam Masuk</th>
                             <th>Jam Pulang</th>
+                            <th>Lokasi</th>
                             <th>Status</th>
                             
                         </tr>
@@ -49,7 +50,10 @@
                                     ? \Carbon\Carbon::parse($a->tanggal)->format('H:i')
                                     : '-' }}
                             </td>
-
+                            <td>
+                                
+                                    {{$a->lokasi }}
+                            </td>
                             <td>
                                 
                                     {{ strtoupper($a->status) }}
